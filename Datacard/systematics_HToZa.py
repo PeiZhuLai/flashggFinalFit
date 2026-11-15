@@ -38,12 +38,14 @@ theory_systematics = [
 # correlateAcrossYears = -1 : partially correlated
 
 experimental_systematics = [
-                # Updated luminosity partial-correlation scheme: 13/5/21 (recommended simplified nuisances)
-                # Ref: https://twiki.cern.ch/twiki/bin/viewauth/CMS/LumiRecommendationsRun3#2024
-                {'name':'lumi_13p6TeV_Uncorrelated','title':'lumi_13p6TeV_Uncorrelated','type':'constant','prior':'lnN','correlateAcrossYears':0,'value':{'2022preEE':'1.014','2022postEE':'1.014','2023preBPix':'1.013','2023postBPix':'1.013','2024':'1.016'}},
-                {'name':'lumi_13p6TeV_Correlated_2223','title':'lumi_13p6TeV_Correlated_2223','type':'constant','prior':'lnN','correlateAcrossYears':1,'value':{'2022preEE':'1.0101','2022postEE':'1.0101','2023preBPix':'1.0101','2023postBPix':'1.0101'}},
-                {'name':'lumi_13p6TeV_Correlated_2324','title':'lumi_13p6TeV_Correlated_2324','type':'constant','prior':'lnN','correlateAcrossYears':1,'value':{'2023preBPix':'1.0141','2023postBPix':'1.0141','2024':'1.0141'}},
-                {'name':'lumi_13p6TeV_Correlated_222324','title':'lumi_13p6TeV_Correlated_222324','type':'constant','prior':'lnN','correlateAcrossYears':1,'value':{'2022preEE':'1.0120','2022postEE':'1.0120','2023preBPix':'1.0120','2023postBPix':'1.0120','2024':'1.0120'}},
+                # Luminosity, LUM POG combination of 2022+2023+2024 (LumiRecommendationsRun3, "Correlations between years and
+                # combination", Dec 2025): three nuisances from the reduction of the yearly covariance matrix
+                # (lumi_1, lumi_2, lumi_3 of the twiki). The 1.01 / 1.41 / 1.20% quoted there are totals of combined
+                # datasets, not components. Within a year both eras take the yearly value (fully correlated).
+                # Names follow systematics_master.yml by the set of years each nuisance acts on.
+                {'name':'lumi_13p6TeV_222324','title':'lumi_13p6TeV_222324','type':'constant','prior':'lnN','correlateAcrossYears':1,'value':{'2022preEE':'1.0138','2022postEE':'1.0138','2023preBPix':'1.0017','2023postBPix':'1.0017','2024':'1.0020'}},
+                {'name':'lumi_13p6TeV_2324','title':'lumi_13p6TeV_2324','type':'constant','prior':'lnN','correlateAcrossYears':1,'value':{'2023preBPix':'1.0127','2023postBPix':'1.0127','2024':'1.0068'}},
+                {'name':'lumi_13p6TeV_2024','title':'lumi_13p6TeV_2024','type':'constant','prior':'lnN','correlateAcrossYears':1,'value':{'2024':'1.0144'}},
 
                 # Trigger
                 # 命名規則: workspace 變數為 weight_<name>_{central,Up,Down} → 此處只需填 <name>

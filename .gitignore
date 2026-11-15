@@ -95,3 +95,13 @@ pseudodata_closure/*.json
 *.bak.*
 Background/*_variants/
 pseudodata_closure/pre[A-Z]*_20*/
+Background/ALP_BkgModel_ReReco/fit_results_run3*/
+Background_build_*/
+Combine/Checks/Bias_merged_phosel/**/*.json
+Combine/Checks/Bias_nominal/envcheck_*/build/
+Combine/Checks/Bias_nominal/envcheck_*/outputs/
+Combine/Checks/Bias_nominal/monitor_highstat_*/
+Combine/Checks/Bias_nominal/sidestudies_*/*/
+Combine/merged_limits_phosel/
+pseudodata_closure/pre*_20*/
+shellScripts/*/logs/

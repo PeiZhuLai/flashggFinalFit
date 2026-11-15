@@ -1,0 +1,312 @@
+universe              = vanilla
+executable            = /afs/cern.ch/work/p/pelai/HZa/HiggsZaAna/MergedAna/photon_sel_scan/bias_merged/runjob_bias_merged.sh
+getenv                = False
+request_memory        = 3000
+request_cpus          = 1
++JobFlavour           = "workday"
++MaxWallTimeMins      = 480
+batch_name            = Bias_merged
+environment           = "NTOYS_PER_CHUNK=500 TOY_SPLIT=250"
+log                   = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/bias_merged.log
+on_exit_hold          = (ExitBySignal == True) || (ExitCode != 0)
+periodic_release      = (NumJobStarts < 3) && ((CurrentTime - EnteredCurrentStatus) > 600)
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c0.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c0.err
+arguments             = 0p7 0 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c1.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c1.err
+arguments             = 0p7 1 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c2.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c2.err
+arguments             = 0p7 2 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c3.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c3.err
+arguments             = 0p7 3 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c4.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c4.err
+arguments             = 0p7 4 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c5.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c5.err
+arguments             = 0p7 5 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c6.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c6.err
+arguments             = 0p7 6 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c7.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c7.err
+arguments             = 0p7 7 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c8.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c8.err
+arguments             = 0p7 8 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c9.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c9.err
+arguments             = 0p7 9 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c10.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c10.err
+arguments             = 0p7 10 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c11.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c11.err
+arguments             = 0p7 11 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c12.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c12.err
+arguments             = 0p7 12 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c13.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c13.err
+arguments             = 0p7 13 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c14.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c14.err
+arguments             = 0p7 14 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c15.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c15.err
+arguments             = 0p7 15 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c16.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c16.err
+arguments             = 0p7 16 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c17.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c17.err
+arguments             = 0p7 17 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c18.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c18.err
+arguments             = 0p7 18 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c19.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p7_c19.err
+arguments             = 0p7 19 0.1411 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p7/ws_0p7.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c0.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c0.err
+arguments             = 0p8 0 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c1.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c1.err
+arguments             = 0p8 1 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c2.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c2.err
+arguments             = 0p8 2 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c3.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c3.err
+arguments             = 0p8 3 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c4.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c4.err
+arguments             = 0p8 4 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c5.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c5.err
+arguments             = 0p8 5 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c6.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c6.err
+arguments             = 0p8 6 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c7.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c7.err
+arguments             = 0p8 7 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c8.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c8.err
+arguments             = 0p8 8 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c9.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c9.err
+arguments             = 0p8 9 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c10.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c10.err
+arguments             = 0p8 10 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c11.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c11.err
+arguments             = 0p8 11 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c12.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c12.err
+arguments             = 0p8 12 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c13.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c13.err
+arguments             = 0p8 13 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c14.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c14.err
+arguments             = 0p8 14 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c15.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c15.err
+arguments             = 0p8 15 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c16.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c16.err
+arguments             = 0p8 16 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c17.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c17.err
+arguments             = 0p8 17 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c18.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c18.err
+arguments             = 0p8 18 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c19.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p8_c19.err
+arguments             = 0p8 19 0.1343 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p8/ws_0p8.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c0.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c0.err
+arguments             = 0p9 0 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c1.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c1.err
+arguments             = 0p9 1 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c2.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c2.err
+arguments             = 0p9 2 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c3.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c3.err
+arguments             = 0p9 3 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c4.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c4.err
+arguments             = 0p9 4 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c5.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c5.err
+arguments             = 0p9 5 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c6.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c6.err
+arguments             = 0p9 6 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c7.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c7.err
+arguments             = 0p9 7 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c8.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c8.err
+arguments             = 0p9 8 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c9.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c9.err
+arguments             = 0p9 9 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c10.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c10.err
+arguments             = 0p9 10 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c11.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c11.err
+arguments             = 0p9 11 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c12.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c12.err
+arguments             = 0p9 12 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c13.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c13.err
+arguments             = 0p9 13 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c14.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c14.err
+arguments             = 0p9 14 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c15.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c15.err
+arguments             = 0p9 15 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c16.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c16.err
+arguments             = 0p9 16 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c17.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c17.err
+arguments             = 0p9 17 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c18.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c18.err
+arguments             = 0p9 18 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c19.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2/condor_logs/m0p9_c19.err
+arguments             = 0p9 19 0.1350 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest3/s2/0p9/ws_0p9.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/envtest3_s2
+queue

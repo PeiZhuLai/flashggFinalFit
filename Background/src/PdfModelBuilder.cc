@@ -66,6 +66,12 @@ inline void fixUnitShapeCoeff(RooRealVar* coeff) {
   coeff->setConstant(true);
 }
 
+// mA1, 2 opened as well, with the turn-on capped at 113 GeV below the signal region (Combine review: the
+// per-mass windows fail the bias requirement there; the fully opened turn-on moves into the signal region).
+// mA9, 11, 12, 13, 16, 17, 20 opened as well (Combine review: with the bias fit profiling the production ranges
+// the per-mass windows fail the bias requirement there; the wide ranges pass the wide-truth test).
+// mA10, 15, 21-23 opened as well (Combine review: wide-truth bias fails there with the per-mass windows,
+// fitted turn-ons on the window edges).
 // [PZ 2026-09-27] mA24-29: after the FSR-fix re-production every envelope member had its
 // turn-on / width / smearing parameters railed on the per-mass windows below (the turn-on of the
 // llgg spectrum is set by the Z + two photon-pT thresholds and does not scale with m_a), which
@@ -78,7 +84,7 @@ inline void fixUnitShapeCoeff(RooRealVar* coeff) {
 // width and sigma keep a 1 GeV floor: with both free down to 0.1 / 0.05 they trade off as the
 // turn-on sharpens (Exp1 fit status 1), and a 0.05 GeV smearing is narrower than the FFT
 // binning, which left combine's asymptotic NLL scan without a crossing at M0p3-0p6.
-inline bool openStepGausRanges(int massALP) { return massALP == 0 || (massALP >= 24 && massALP <= 29); }
+inline bool openStepGausRanges(int massALP) { return massALP == 0 || massALP == 1 || massALP == 2 || massALP == 9 || massALP == 10 || massALP == 11 || massALP == 12 || massALP == 13 || massALP == 15 || massALP == 16 || massALP == 17 || massALP == 20 || (massALP >= 21 && massALP <= 29); }
 inline void openRange(double &val, double &lo, double &hi, double newLo, double newHi) {
   lo = newLo; hi = newHi;
   if (val < lo) val = lo;
@@ -88,8 +94,10 @@ inline void openStepGaus(int massALP, double &turnon, double &turnonLo, double &
                          double &width, double &widthLo, double &widthHi,
                          double &sigma, double &sigmaLo, double &sigmaHi) {
   if (!openStepGausRanges(massALP)) return;
-  openRange(turnon, turnonLo, turnonHi, 95.0, 125.0);
-  const double wsFloor = (massALP == 0) ? 1.0 : 0.0;
+  openRange(turnon, turnonLo, turnonHi, 95.0, (massALP == 1 || massALP == 2) ? 113.0 : 125.0);
+  // mA11 (Combine review): with the 0.05 GeV smearing floor the Pow1 truth fails the bias requirement; the 1 GeV
+  // floor is narrower than the m_llgg resolution and every truth passes.
+  const double wsFloor = (massALP == 0 || massALP == 11) ? 1.0 : 0.0;
   openRange(width,  widthLo,  widthHi,  std::max(0.1,  wsFloor), 50.0);
   openRange(sigma,  sigmaLo,  sigmaHi,  std::max(0.05, wsFloor), 20.0);
 }

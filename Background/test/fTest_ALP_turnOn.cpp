@@ -1484,7 +1484,7 @@ int main(int argc, char* argv[]){
         const double nMax  = (nData > 0.) ? 3.0*nData : 10.0;
         RooRealVar nBackground(Form("CMS_hgg_%s_%s_bkgshape_norm",catname.c_str(),ext.c_str()),"nbkg", nInit, 1e-6, nMax);
         mass->setBins(nBinsForMass);
-        RooDataHist dataBinned(Form("roohist_data_mass_%s",catname.c_str()),"data",*mass,*dataFull);
+        RooDataHist dataBinned(Form("roohist_data_mass_%s",catname.c_str()),"data",*mass,*data);
 
         outputws->import(*pdf);
         outputws->import(nBackground);
@@ -1778,7 +1778,7 @@ int main(int argc, char* argv[]){
 			std::cout << "[INFO] Simple check of index "<< simplebestFitPdfIndex <<std::endl;
 
 			mass->setBins(nBinsForMass);
-      RooDataHist dataBinned(Form("roohist_data_mass_%s",catname.c_str()),"data",*mass,*dataFull);
+      RooDataHist dataBinned(Form("roohist_data_mass_%s",catname.c_str()),"data",*mass,*data);
 
 			outputws->import(*pdf);
 			outputws->import(nBackground);

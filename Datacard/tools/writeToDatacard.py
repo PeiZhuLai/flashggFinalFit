@@ -1,3 +1,4 @@
+import pickle
 # Hold defs of writing functions for datacard
 import math
 import os, sys, re
@@ -230,38 +231,52 @@ def addSyst(l,v,s,p,c):
         l += "%-15s "%vstr
     return l
 
-def writeMCStatUncertainty(f,d,options):
- 
-  # Remove all rows from dataFrame with prune=1 (includes NoTag)
-  if options.prune:
-    mask = (d['prune']==0)
-    d = d[mask]
+# Era labels of systematics_master.yml, used in the nuisance names.
+MCSTAT_ERA_LABEL = {'2022preEE':'2022', '2022postEE':'2022EE', '2023preBPix':'2023', '2023postBPix':'2023BPix', '2024':'2024'}
 
-  # Separate nuisance for each cat * years: ~Barlow-Beeston-Lite approach
-  for scat in d.cat.unique():
-    for year in options.years.split(","):
-      # Extract sval
-      mask = (d['year']==year)&(d['cat']==scat)&(d['type']=='sig')
-      sumw = d[mask]['nominal_yield'].sum()
-      sumw2 = d[mask]['sumw2'].sum()
-      scval = [1+(math.sqrt(sumw2)/sumw)]
-      d[d['type']=='sig']
-      stitle = "MCStat_%s_%s"%(year,scat)
-      sprior = "lnN"
-      lsyst = '%-50s  %-10s    '%(stitle,sprior)
-      # Loop over categories and then iterate over rows in category
-      for cat in d.cat.unique():
-        for ir,r in d[d['cat']==cat].iterrows():
-          if r['proc'] == "data_obs": continue
-          elif r['type'] == "sig": 
-            sval = scval if cat == scat else '-'
-          else:
-            sval = '-'
-          # Extract value and add to line (with checks)
-          lsyst = addSyst(lsyst,sval,stitle,r['proc'],cat)
-      # Remove final space from line and add to file
-      f.write("%s\n"%lsyst[:-1])
-  
+def _mcstat_rel(yields_dir, mass, channel):
+  """{proc: sqrt(sumw2)/nominal_yield} of the makeYields.py output of one mass point (signal rows only)."""
+  fn = os.path.join(yields_dir, "%s_datacard_%s.pkl" % (mass, channel))
+  if not os.path.exists(fn):
+    raise RuntimeError("writeMCStatUncertainty: missing %s (run makeYields.py for all masses first)" % fn)
+  with open(fn, "rb") as fp: dd = pickle.load(fp)
+  out = {}
+  for _, r in dd[dd['type']=='sig'].iterrows():
+    y, w2 = float(r['nominal_yield']), float(r['sumw2'])
+    if y <= 0. or w2 < 0. or not math.isfinite(y) or not math.isfinite(w2):
+      raise RuntimeError("writeMCStatUncertainty: bad yield/sumw2 for %s at mA %s: %s %s" % (r['proc'], mass, y, w2))
+    out[r['proc']] = math.sqrt(w2)/y
+  return out
+
+def writeMCStatUncertainty(f,d,options,interp_masses=()):
+  """Signal MC statistical uncertainty: one lnN per signal process (era x lepton channel), uncorrelated, value
+  1 + sqrt(sumw2)/nominal_yield (test tree after the BDT working point; the 1/TEST_TREE_FRAC scaling cancels).
+  An interpolated mass point has no MC of its own: it takes the larger value of the two bracketing anchor masses.
+  Name: CMS_NPS25014_mcstat_ggH_<era label>_<channel>."""
+  if options.prune:
+    d = d[d['prune']==0]
+  yields_dir = "./yields_%s" % options.channel if options.channel != '' else "./yields"
+  mass = str(options.mass_ALP)
+  if 'p' not in mass and int(mass) in interp_masses:
+    anchors = [m for m in range(1, 31) if m not in interp_masses]
+    lo = max(a for a in anchors if a <= int(mass)); hi = min(a for a in anchors if a >= int(mass))
+    rl, rh = _mcstat_rel(yields_dir, lo, options.channel), _mcstat_rel(yields_dir, hi, options.channel)
+    rel = {p: max(rl[p], rh[p]) for p in rl}
+    print(" --> MC stat: mA %s interpolated, larger of anchors mA %d and mA %d" % (mass, lo, hi))
+  else:
+    rel = _mcstat_rel(yields_dir, mass, options.channel)
+  for sproc in d[d['type']=='sig'].proc.unique():
+    if sproc not in rel:
+      raise RuntimeError("writeMCStatUncertainty: no MC stat value for %s" % sproc)
+    _, era, ch = sproc.split('_', 2)
+    stitle = "CMS_NPS25014_mcstat_ggH_%s_%s" % (MCSTAT_ERA_LABEL[era], ch)
+    lsyst = '%-50s  %-10s    ' % (stitle, "lnN")
+    for cat in d.cat.unique():
+      for ir, r in d[d['cat']==cat].iterrows():
+        if r['proc'] == "data_obs": continue
+        sval = [1. + rel[sproc]] if r['proc'] == sproc else '-'
+        lsyst = addSyst(lsyst, sval, stitle, r['proc'], cat)
+    f.write("%s\n" % lsyst[:-1])
   return True
 
 
@@ -336,7 +351,7 @@ def writeInterpolateYields(f,d,s,options,stxsMergeScheme=None,scaleCorrScheme=No
       eff_a = _get_eff(eff_json[ch], year, mass_for_io)
       ratio = (eff_t / eff_a) if eff_a != 0.0 else 1.0
 
-      nuis = "interpolate_yield_%s_%s" % (year, ch)
+      nuis = "CMS_NPS25014_interp_yield_%s_%s" % (MCSTAT_ERA_LABEL[year], ch)  # naming conventions: analysis prefix, era labels of the master file
       proc = "ggH_%s_%s" % (year, ch)
 
       for cat in cats:
@@ -347,7 +362,7 @@ def writeInterpolateYields(f,d,s,options,stxsMergeScheme=None,scaleCorrScheme=No
   # freeze lines: 每個 (year,channel) 一行
   for year in years:
     for ch in ["ele", "mu"]:
-      nuis = "interpolate_yield_%s_%s" % (year, ch)
+      nuis = "CMS_NPS25014_interp_yield_%s_%s" % (MCSTAT_ERA_LABEL[year], ch)  # naming conventions: analysis prefix, era labels of the master file
       f.write("nuisance edit freeze %s\n" % nuis)
 
   return True

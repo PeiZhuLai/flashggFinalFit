@@ -1,0 +1,8 @@
+# Nuisances split into several nuisances by process, applied to the card text (rename_dict cannot express this).
+# Key: old name; value: {process-name regex: new name}. Every column of the old line goes to the new line whose
+# regex matches the process name (full match); the other new lines get "-" in that column.
+# CMS_hza_trigger (hlt_sf weight) was one nuisance for both lepton channels; split into an electron and a muon
+# trigger nuisance, each still correlated across eras. The muon one is below the 0.1% pruning threshold at most masses.
+CMS_hza_trigger:
+    'ggH_.*_ele': CMS_NPS25014_eff_e_trigger
+    'ggH_.*_mu': CMS_eff_m_trigger_total

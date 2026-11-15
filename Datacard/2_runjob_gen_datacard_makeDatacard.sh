@@ -28,7 +28,8 @@ for mA in "${mAs[@]}"; do
             --mass_ALP "$mA" \
             --years "2022preEE,2022postEE,2023preBPix,2023postBPix,2024" \
             --channel leptons \
-            --doSystematics
+            --doSystematics \
+            --doMCStatUncertainty
 done
 
 # two datacards per m_a (2026-10-15): <m>_pruned_datacard_leptons.txt = Wilson card (with QCDscale/pdf/alphaS),

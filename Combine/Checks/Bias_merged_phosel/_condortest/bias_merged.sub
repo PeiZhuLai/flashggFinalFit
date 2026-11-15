@@ -1,0 +1,17 @@
+universe              = vanilla
+executable            = /afs/cern.ch/work/p/pelai/HZa/HiggsZaAna/MergedAna/photon_sel_scan/bias_merged/runjob_bias_merged.sh
+getenv                = False
+request_memory        = 3000
+request_cpus          = 1
++JobFlavour           = "espresso"
++MaxWallTimeMins      = 20
+batch_name            = Bias_merged
+environment           = "NTOYS_PER_CHUNK=20 TOY_SPLIT=10"
+log                   = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/_condortest/condor_logs/bias_merged.log
+on_exit_hold          = (ExitBySignal == True) || (ExitCode != 0)
+periodic_release      = (NumJobStarts < 3) && ((CurrentTime - EnteredCurrentStatus) > 600)
+
+output                = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/_condortest/condor_logs/m0p5_c0.out
+error                 = /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/_condortest/condor_logs/m0p5_c0.err
+arguments             = 0p5 0 0.1541 /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/merged_limits_phosel/_envtest2/s2/0p5/ws_0p5.root /afs/cern.ch/work/p/pelai/HZa/flashgg_run3/CMSSW_14_1_0_pre4/src/flashggFinalFit/Combine/Checks/Bias_merged_phosel/_condortest
+queue

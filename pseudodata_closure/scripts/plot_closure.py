@@ -10,7 +10,7 @@ Top pad : expected median (dashed) with +/-1sigma (green) / +/-2sigma (yellow) b
 Bottom  : best-fit r-hat with asymmetric errors; a line at r=0. r-hat ~ 0 (esp. low-mA)
           confirms no spurious signal is pulled out of the sculpted background.
 
-PyROOT, CMS style (CLAUDE.md): '#bf{CMS} #it{Preliminary}' top-left, lumi top-right.
+PyROOT, CMS style: '#bf{CMS} #it{Preliminary}' top-left, lumi top-right.
 Env: cmsenv (or any ROOT). Writes plots/ under pseudodata_closure.
 """
 import json
@@ -80,7 +80,7 @@ def main():
     g2.Draw("3 same"); g1.Draw("3 same"); gm.Draw("L same"); go.Draw("LP same")
     leg = ROOT.TLegend(0.34, 0.60, 1 - RIGHT - 0.01, 0.88)
     leg.SetBorderSize(0); leg.SetFillStyle(0); leg.SetTextSize(0.045)
-    leg.AddEntry(go, "Observed (bkg-only MC pseudo-data)", "LP")
+    leg.AddEntry(go, "Bkg-only MC pseudo-data", "LP")
     leg.AddEntry(gm, "Expected (Asimov)", "L")
     leg.AddEntry(g1, "Expected #pm1#sigma", "F")
     leg.AddEntry(g2, "Expected #pm2#sigma", "F")

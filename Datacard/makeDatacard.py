@@ -226,7 +226,7 @@ if opt.doSystematics:
       leave()
 if opt.doMCStatUncertainty:
   writeBreak(fdata)
-  if not writeMCStatUncertainty(fdata,data,opt):
+  if not writeMCStatUncertainty(fdata,data,opt,interploate_ma_list):
     print(" --> [ERROR] in writing MC stat uncertainty systematic. Leaving")
     leave()
 writeBreak(fdata)
