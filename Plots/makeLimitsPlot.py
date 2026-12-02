@@ -36,6 +36,8 @@ mz = 91.1876
 gamma_HToSM = 3.2e-3  # H 總寬度 (GeV) Zebing
 
 decoupling_energy_scale = 1000.0
+# B(Z->ll) summed over l = e, mu (PDG: 3.3632% + 3.3662%), the same conversion as the Run 2 analysis
+# (ZToll_br in its ALP_interp.py), so that the B(H->Za) and C_ZH limits are compared with Run 2 on the same footing.
 ZToll_br = 0.06729
 
 # Ratio pad (pad2) y-axis range — edit these to adjust the bottom panel scale
