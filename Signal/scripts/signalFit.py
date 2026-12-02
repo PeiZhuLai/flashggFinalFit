@@ -38,23 +38,12 @@ def _resolve_fit_range(mass_alp, default_low, default_high):
         "0p2": ("112", "140"), "0p3": ("112", "140"), "0p4": ("112", "140"),
         "0p5": ("112", "140"), "0p6": ("112", "140"), "0p7": ("112", "140"),
         "0p8": ("112", "140"), "0p9": ("112", "140"),
-        # mA=1 GeV: resolved point but still in the merged-photon regime. The
-        # m_llgg core sits at ~124-125 GeV with detector resolution ~3-4 GeV, but a
-        # large high-side combinatorial/merged-photon tail pushes the full-window
-        # nGauss fit to sigma_eff ~5.5 GeV with wild per-year scatter (3.4-6.4).
-        # Tighten to the core window so the resolution is recovered consistently
-        # (chi2/ndf ~1.0, sigma_eff ~3.8 GeV). The EA yield is reduced to this
-        # window too (see below) so the narrow model is normalised only to
-        # in-window events instead of over-concentrating the full yield.
-        # 2026-08-10: upper edge moved 137 -> 133. The 134-137 region holds a
-        # distinct second population (13-41% of the peak yield, present in all 10
-        # era/channel combinations) whose kinematics do not match a 1 GeV ALP:
-        # median lead-photon pT 33.7 vs 19.1 GeV in the peak and a dR(g,g) tail to
-        # 0.875 vs 0.090. These are photon mis-pairings, not signal, so they are
-        # excluded. An m(gg) cut cannot separate them (median m(gg) 1.365 vs 1.034
-        # for signal); fixing the pairing rule is the proper long-term solution.
-        # Keep in sync with fTest.py.
-        "1": ("115", "133"),
+        # mA=1 uses the full 100-180 window like the other resolved points. It was
+        # once fitted over 115-133 only, because a high-side population of
+        # overlapping photon showers sat at 134-137 GeV; that population was
+        # enriched by an earlier low-mass BDT that used the photon pT. With the
+        # current low-mass BDT it holds 0.2-0.35% of the selected signal, so the
+        # narrow window is no longer needed. Keep in sync with fTest.py.
     }
     # Optional study override, e.g. HZA_FIT_WINDOW="1:115,133" to test a
     # different window for one mass point without touching the defaults.
@@ -74,17 +63,10 @@ def _force_dcb_for_low_ma(mass_alp, current_useDCB):
 print(" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ HZallgg SIGNAL FITTER ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ")
 
 def _resolve_fit_bins(mass_alp, default_bins):
-    # The fit range is tightened for some mass points (see _resolve_fit_range) but
-    # --nBins stayed at its default, so the bin width shrank with the window: at
-    # mA=1 the 115-137 window over 80 bins gives 0.28 GeV/bin instead of the
-    # 1.0 GeV/bin used at every other mass point. Since mA=1 is also the lowest
-    # statistics point, that left only a handful of events per bin, drove every
-    # chi2/dof below 1 and let the nGauss selection pick a high order on
-    # statistical noise -- producing a visibly double-peaked signal shape.
-    # Setting 22 bins over the 22 GeV window restores 1.0 GeV/bin.
-    # NOTE: the sub-GeV windows (0p1: 118-158, 0p2-0p9: 112-140) have the same
-    # issue and would need 40 and 28 bins respectively; they are not part of the
-    # current mass scan (1-30) so they are left untouched here.
+    # A narrower fit window (see _resolve_fit_range) needs fewer bins to keep the
+    # 1.0 GeV/bin used at every mass point. All points of the current scan (1-30)
+    # use 100-180 over the default 80 bins. Keep in sync with fTest.py.
+    # Optional study override, e.g. HZA_FIT_BINS="1:18".
     import os as _os
     _ob = _os.environ.get("HZA_FIT_BINS", "")
     for _item in [t for t in _ob.split(";") if t.strip()]:
@@ -93,8 +75,7 @@ def _resolve_fit_bins(mass_alp, default_bins):
             if str(_m).strip() == str(mass_alp): return int(_b)
         except Exception:
             pass
-    overrides = {"1": 18}   # 115-133 over 18 bins = 1.0 GeV/bin
-    return overrides.get(str(mass_alp), default_bins)
+    return default_bins
 
 def leave():
   print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ HZallgg SIGNAL FITTER (END) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ")
@@ -455,21 +436,15 @@ for mp in opt.massPoints.split(","):
   inputWS.Delete()
   f.Close()
 
-# mA=1 CORE-WINDOW REDUCTION
-# For mA=1 the fit range was tightened to the core window (see _resolve_fit_range).
+# mA=1 WINDOW REDUCTION
+# mA=1 is now fitted over the default 100-180 window, so this cut keeps every event;
+# it is kept so that a narrower window set with HZA_FIT_WINDOW cuts the yield as well.
 # reduceDataset() only selects columns (it does NOT apply a mass cut), so both the
-# shape-fit dataset AND the nominal dataset used for the eff*acc yield still span the
-# full [105,180]. Apply an explicit mass cut here -- BEFORE beamspotReweigh, so that
+# shape-fit dataset AND the nominal dataset used for the eff*acc yield would otherwise
+# span the full dataset range. The cut is applied BEFORE beamspotReweigh, so that
 # out-of-window events are DROPPED rather than clamped to the [MHLow,MHHigh] edges by
 # the beamspot setVal() (which would pile up the tail at the boundaries and corrupt
-# the shape). This makes:
-#   (1) the nGauss shape fit only to core events (clean, stable sigma_eff), and
-#   (2) buildEffAccSpline normalise the narrow model to the in-window yield only --
-#       we drop the out-of-window events rather than concentrate the full yield
-#       into the narrow core (which would give an optimistic limit). Measured
-#       2026-08-10 with the [115,133] window: 37.6-51.2% of the full-range yield
-#       is retained (mean 45.7%), i.e. slightly over half is discarded -- this is
-#       both sides of the window, not only the high-side tail.
+# the shape), and buildEffAccSpline normalizes the model to the in-window yield only.
 if str(opt.mass_ALP) == "1":
   _cut = "%s>=%s&&%s<=%s"%(opt.xvar, MHLow, opt.xvar, MHHigh)
   _n_full = nominalDatasets[MHNominal].sumEntries()

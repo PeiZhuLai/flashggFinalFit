@@ -34,14 +34,12 @@ def get_options():
 (opt,args) = get_options()
 
 def _resolve_plot_bins(mass_alp, default_bins):
-  # Keep in sync with fTest.py/signalFit.py _resolve_fit_bins. For mA=1 the fit
-  # window was tightened to [115,133] (see signalFit.py _resolve_fit_range); with
-  # the default 80 bins that window gives 0.23 GeV/bin, so the displayed points
-  # are far finer than the 1.0 GeV/bin actually used in the fit and the plot
-  # looks much noisier than the fit really is. Match the fit binning here so the
-  # figure represents what was fitted. Display only -- the model and all numbers
-  # come from the workspace and are unaffected.
-  overrides = {"1": 18}   # 115-133 over 18 bins = 1.0 GeV/bin
+  # Keep in sync with fTest.py/signalFit.py _resolve_fit_bins: a mass point fitted
+  # over a narrower window needs fewer bins here so the displayed points have the
+  # 1.0 GeV/bin used in the fit. All points of the current scan (1-30) use 100-180
+  # over the default 80 bins. Display only -- the model and all numbers come from
+  # the workspace and are unaffected.
+  overrides = {}
   return overrides.get(str(mass_alp), default_bins)
 
 _nb_default = opt.nBins

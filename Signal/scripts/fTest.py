@@ -32,17 +32,12 @@ def _resolve_fit_range(mass_alp, default_low, default_high):
         "0p2": ("112", "140"), "0p3": ("112", "140"), "0p4": ("112", "140"),
         "0p5": ("112", "140"), "0p6": ("112", "140"), "0p7": ("112", "140"),
         "0p8": ("112", "140"), "0p9": ("112", "140"),
-        # mA=1: core window. The upper edge is 133 rather than 137 because the
-        # 134-137 region holds a distinct second population (~13-41% of the peak
-        # yield depending on era, present in all 10 era/channel combinations) whose
-        # kinematics do not match a 1 GeV ALP: median lead-photon pT 33.7 vs 19.1 GeV
-        # in the peak, and a dR(g,g) tail reaching 0.875 vs 0.090. These are photon
-        # mis-pairings -- the "two highest-pT photons" rule picks the wrong pair when
-        # extra photons are present -- not genuine mA=1 signal, so they are excluded
-        # from the signal model. Note an m(gg) cut cannot separate them (their median
-        # m(gg) is 1.365 vs 1.034 for signal); fixing the pairing rule is the proper
-        # long-term solution.
-        "1": ("115", "133"),
+        # mA=1 uses the full 100-180 window like the other resolved points. It was
+        # once fitted over 115-133 only, because a high-side population of
+        # overlapping photon showers sat at 134-137 GeV; that population was
+        # enriched by an earlier low-mass BDT that used the photon pT. With the
+        # current low-mass BDT it holds 0.2-0.35% of the selected signal, so the
+        # narrow window is no longer needed.
     }
     # Optional study override, e.g. HZA_FIT_WINDOW="1:115,133" to test a
     # different window for one mass point without touching the defaults.
@@ -58,17 +53,13 @@ def _resolve_fit_range(mass_alp, default_low, default_high):
 
 
 def _resolve_fit_bins(mass_alp, default_bins):
-    # The fit range is tightened for some mass points (see _resolve_fit_range) but
-    # --nBins stayed at its default, so the bin width shrank with the window: at
-    # mA=1 the 115-137 window over 80 bins gives 0.28 GeV/bin instead of the
-    # 1.0 GeV/bin used at every other mass point. Since mA=1 is also the lowest
-    # statistics point, that left only a handful of events per bin, drove every
-    # chi2/dof below 1 and let the nGauss selection pick a high order on
-    # statistical noise -- producing a visibly double-peaked signal shape.
-    # Setting 22 bins over the 22 GeV window restores 1.0 GeV/bin.
-    # NOTE: the sub-GeV windows (0p1: 118-158, 0p2-0p9: 112-140) have the same
-    # issue and would need 40 and 28 bins respectively; they are not part of the
-    # current mass scan (1-30) so they are left untouched here.
+    # A narrower fit window (see _resolve_fit_range) needs fewer bins to keep the
+    # 1.0 GeV/bin used at every mass point; too fine a binning leaves few events
+    # per bin and lets the nGauss selection pick a high order on statistical noise.
+    # All points of the current scan (1-30) use 100-180 over the default 80 bins.
+    # NOTE: the sub-GeV windows (0p1: 118-158, 0p2-0p9: 112-140) would need 40 and
+    # 28 bins; they are not part of the current mass scan, so they are left as is.
+    # Optional study override, e.g. HZA_FIT_BINS="1:18".
     import os as _os
     _ob = _os.environ.get("HZA_FIT_BINS", "")
     for _item in [t for t in _ob.split(";") if t.strip()]:
@@ -77,8 +68,14 @@ def _resolve_fit_bins(mass_alp, default_bins):
             if str(_m).strip() == str(mass_alp): return int(_b)
         except Exception:
             pass
-    overrides = {"1": 18}   # 115-133 over 18 bins = 1.0 GeV/bin
-    return overrides.get(str(mass_alp), default_bins)
+    return default_bins
+
+
+# Fixed number of Gaussians (RV) for (mA, year, channel) where the minimum chi2/ndf
+# is reached by fitting statistical fluctuations. mA=1 ele 2024: the minimum is at
+# nGauss=5 (chi2/ndf 0.47 vs 0.58 at nGauss=3, all orders below 1), and the 5-Gaussian
+# model has a shoulder at ~121 GeV that the simulation does not show; nGauss=3 is used.
+NGAUSS_RV_FIXED = {("1", "2024", "ele"): 3}
 
 def leave():
   print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ HGG SIGNAL FTEST (END) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ")
@@ -173,8 +170,8 @@ if not xvar:
   print(f"Error: Workspace does not contain variable '{opt.xvar}'")
   leave()
 xvarFit = xvar.Clone()
-# Mass-dependent fit range (kept in sync with signalFit.py). For mA=1 this tightens
-# to the core window so the nGauss count is chosen for the same window signalFit uses.
+# Mass-dependent fit range (kept in sync with signalFit.py), so the nGauss count is
+# chosen for the same window signalFit uses.
 MHLow, MHHigh = _resolve_fit_range(opt.mass_ALP, MHLow, MHHigh)
 print(f" [CFG] fTest fit range for mA={opt.mass_ALP}: [{MHLow}, {MHHigh}]")
 opt.nBins = _resolve_fit_bins(opt.mass_ALP, opt.nBins)
@@ -243,8 +240,8 @@ for pidx, proc in enumerate(procsToFTest):
     f.Close()
     continue
   d = reduceDataset(inputWS.data("%s_%s_Za_%s_%s_%s"%(procToData(proc.split("_")[0]),opt.mass,opt.channel,sqrts__,opt.cat)),aset) # PZ
-  # reduceDataset only selects columns; apply the (tightened) mass window here so the
-  # nGauss selection is performed on the same core window signalFit will fit (mA=1).
+  # reduceDataset only selects columns; apply the mass window here so the nGauss
+  # selection is performed on the same window signalFit will fit (mA=1).
   if str(opt.mass_ALP) == "1":
     d = d.reduce("%s>=%s&&%s<=%s"%(opt.xvar, MHLow, opt.xvar, MHHigh))
   # datasets_RV[opt.mass] = splitRVWV(d,aset,mode="RV")
@@ -270,6 +267,10 @@ for pidx, proc in enumerate(procsToFTest):
           min_reduced_chi2 = ssfs[k].getReducedChi2()
           nGauss_opt = nGauss
         print("   * (%s,%s,RV): nGauss = %g, chi^2/n(dof) = %.4f"%(proc,opt.cat,nGauss,ssfs[k].getReducedChi2()))
+    _fixed = NGAUSS_RV_FIXED.get((str(opt.mass_ALP), str(opt.year), str(opt.channel)))
+    if _fixed is not None:
+      print("   * (%s,%s,RV): nGauss fixed to %d (minimum chi^2/n(dof) at nGauss = %g); see NGAUSS_RV_FIXED"%(proc,opt.cat,_fixed,nGauss_opt))
+      nGauss_opt = _fixed
     # Set optimum
     df.loc[df['proc']==proc,'nRV'] = nGauss_opt
     # Make plots
